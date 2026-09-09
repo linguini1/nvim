@@ -13,7 +13,7 @@ table.insert(
         ),
         i(0),
         f(
-            function(args) return { "", "#endif /* " .. args[1][1] .. " * /" } end,
+            function(args) return { "", "#endif /* " .. args[1][1] .. " */" } end,
             { 1 }
         ),
     })
@@ -239,7 +239,7 @@ table.insert(
 
             -- Parameter list
             if #details["parameters"] ~= 0 then
-                table.insert(sn_nodes, t({ "", " * Input Parameters: " }))
+                table.insert(sn_nodes, t({ "", " * Input Parameters:" }))
 
                 for _, name in ipairs(details["parameters"]) do
                     -- Parameter name
