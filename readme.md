@@ -67,6 +67,22 @@ I found it easiest to use the following browser keyboard shortcuts for this `fir
 - Send `Ctrl + W` to fire.nvim: `Ctrl + W`
 - Toggle fire.nvim in the current tab: `Ctrl + Shift + E`
 
+## Neorg
+
+Neorg requires special tree-sitter parsers that are installed with `luarocks`.
+On my Windows machine, I needed to edit the luarocks config file to point the
+LUA executable from just `lua5.1.exe` to the full path
+`path/to/scoop/apps/lua51/current/lua5.1.exe`. Then the installation worked.
+Before, the error looked something like:
+
+```console
+lua5.1.exe: cannot open e -e io.write(_VERSION:sub(5)) : No such file or directory
+```
+
+I also needed to manually edit the config file; trying to do it with the
+`luarocks config` command resulted in the same error. Something to do with how
+it parses arguments in the Windows command line console.
+
 ## Features to be added
 
 - Auto-install formatters
