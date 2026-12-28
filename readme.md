@@ -26,6 +26,13 @@ hex colour codes [here][gruvbox]
 In order to avoid Visual Studio code for clang on Windows (and some annoying side effects of having to specify a target
 when compiling), this config uses gcc.
 
+### Windows Notes
+
+On ARM64 Windows, install mingw64 so that the target indicated by `gcc -v` is
+`x86_64-w64-mingw32`. The Neovim installation should be the `x86_64` version,
+not the `arm64` version. Otherwise, compiling tree sitter parsers is a massive
+pain in the ass and does not link properly.
+
 ### clangd Nuances
 
 Because clangd requires a `compiler_commands.json` file in order to perform checks accurately, an additional dependency
