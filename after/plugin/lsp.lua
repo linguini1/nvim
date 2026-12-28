@@ -16,7 +16,7 @@ local function on_attach()
     vim.keymap.set("n", "go", vim.lsp.buf.type_definition, { buffer = 0, desc = "Jump to type definition." })
     vim.keymap.set("n", "gs", vim.lsp.buf.signature_help, { buffer = 0, desc = "Jump to signature help." })
     vim.keymap.set(
-        "n",
+        {"n", "v"},
         "gq",
         function() conform.format({ timeout_ms = 500, lsp_fallback = true, async = true }) end,
         { buffer = 0, desc = "Format buffer." }
