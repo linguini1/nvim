@@ -26,6 +26,13 @@ hex colour codes [here][gruvbox]
 In order to avoid Visual Studio code for clang on Windows (and some annoying side effects of having to specify a target
 when compiling), this config uses gcc.
 
+### Windows Notes
+
+On ARM64 Windows, install mingw64 so that the target indicated by `gcc -v` is
+`x86_64-w64-mingw32`. The Neovim installation should be the `x86_64` version,
+not the `arm64` version. Otherwise, compiling tree sitter parsers is a massive
+pain in the ass and does not link properly.
+
 ### clangd Nuances
 
 Because clangd requires a `compiler_commands.json` file in order to perform checks accurately, an additional dependency
@@ -59,6 +66,22 @@ I found it easiest to use the following browser keyboard shortcuts for this `fir
 - Send `Ctrl + T` to fire.nvim: `Ctrl + T`
 - Send `Ctrl + W` to fire.nvim: `Ctrl + W`
 - Toggle fire.nvim in the current tab: `Ctrl + Shift + E`
+
+## Neorg
+
+Neorg requires special tree-sitter parsers that are installed with `luarocks`.
+On my Windows machine, I needed to edit the luarocks config file to point the
+LUA executable from just `lua5.1.exe` to the full path
+`path/to/scoop/apps/lua51/current/lua5.1.exe`. Then the installation worked.
+Before, the error looked something like:
+
+```console
+lua5.1.exe: cannot open e -e io.write(_VERSION:sub(5)) : No such file or directory
+```
+
+I also needed to manually edit the config file; trying to do it with the
+`luarocks config` command resulted in the same error. Something to do with how
+it parses arguments in the Windows command line console.
 
 ## Features to be added
 
